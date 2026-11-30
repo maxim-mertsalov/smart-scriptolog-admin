@@ -1,0 +1,16 @@
+# Dependencies
+/node_modules
+
+# Sanity
+/dist
+/.sanity
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+credentials.json
+
+# Logs
+npm-debug.log*
+.DS_Store
