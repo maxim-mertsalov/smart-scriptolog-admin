@@ -35,6 +35,30 @@ export const featureFlags = defineType({
       initialValue: true,
     }),
     defineField({
+      name: "naturalHeadingSizes",
+      title: "Современные (крупные) размеры заголовков",
+      description: "Если выключить — используются классические старые размеры заголовков (H1/H2: 30px, H3: 22px).",
+      type: "boolean",
+      group: "design",
+      initialValue: true,
+    }),
+    defineField({
+      name: "heroFocusMode",
+      title: "Центрировать внимание на первом блоке главной (Hero)",
+      description: "Добавляет увеличенные вертикальные отступы первому экрану (как в классическом варианте).",
+      type: "boolean",
+      group: "design",
+      initialValue: false,
+    }),
+    defineField({
+      name: "classicAccentLines",
+      title: "Зелёные акцентные линии слева (в старом стиле)",
+      description: "Включает/отключает зелёные вертикальные полосы слева у карточек статистики и услуг в классическом стиле.",
+      type: "boolean",
+      group: "design",
+      initialValue: false,
+    }),
+    defineField({
       name: "wayLayout",
       title: "Вид блока «Шлях клієнта»",
       type: "string",
@@ -70,6 +94,14 @@ export const featureFlags = defineType({
       type: "boolean",
       group: "design",
       initialValue: true,
+    }),
+    defineField({
+      name: "backgroundScrollsWithPage",
+      title: "Листать задний фон вместе со страницей",
+      description: "Сетка или графовая паутина плавно прокручиваются вместе со скроллом, подгружая новые участки снизу.",
+      type: "boolean",
+      group: "design",
+      initialValue: false,
     }),
 
     // 4 New Service Blocks
@@ -152,6 +184,13 @@ export const featureFlags = defineType({
           { title: "Выключено", value: "off" },
         ],
       },
+    }),
+    defineField({
+      name: "floatingContactCompact",
+      title: "Плавающая кнопка связи: только иконка без текста",
+      type: "boolean",
+      group: "experiments",
+      initialValue: true,
     }),
     defineField({
       name: "enablePublicReviewForm",

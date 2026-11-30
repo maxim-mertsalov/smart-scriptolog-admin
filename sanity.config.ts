@@ -71,7 +71,10 @@ export default defineConfig({
   title: "Smart Scriptolog Studio",
   projectId: process.env.SANITY_STUDIO_PROJECT_ID || "replace-with-project-id",
   dataset: process.env.SANITY_STUDIO_DATASET || "production",
-  plugins: [structureTool({ structure: deskStructure }), visionTool()],
+  plugins: [
+    structureTool({ structure: deskStructure }),
+    visionTool({ defaultApiVersion: "2025-02-19" }),
+  ],
   schema: {
     types: schemaTypes,
     templates: (templates) =>
