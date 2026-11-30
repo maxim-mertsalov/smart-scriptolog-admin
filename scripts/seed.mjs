@@ -79,6 +79,7 @@ const mutations = [
       showEyebrowBadges: true,
       naturalHeadingSizes: true,
       heroFocusMode: false,
+      hideHeroImageOnMobile: false,
       classicAccentLines: false,
       wayLayout: "cards",
       backgroundMode: "network",
