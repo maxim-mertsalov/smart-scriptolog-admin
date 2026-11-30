@@ -5,54 +5,98 @@ export const featureFlags = defineType({
   title: "Управление фичами (Real-Time)",
   type: "document",
   groups: [
-    { name: "background", title: "Фон и эффекты", default: true },
-    { name: "services", title: "Новые блоки услуг" },
-    { name: "experiments", title: "Конверсионные блоки" },
-    { name: "banner", title: "Объявление" },
+    { name: "design", title: "🎨 Стиль и фон", default: true },
+    { name: "services", title: "🧩 Новые блоки услуг" },
+    { name: "experiments", title: "🚀 Конверсионные блоки" },
+    { name: "banner", title: "📢 Объявление" },
   ],
   fields: [
+    // Style & Background
+    defineField({
+      name: "visualTheme",
+      title: "Стиль оформления блоков сайта",
+      description: "«Новый» — карточки с мягкой заливкой и рамками. «Старый» — чистый классический вид без заливки карточек.",
+      type: "string",
+      group: "design",
+      initialValue: "modern",
+      options: {
+        layout: "radio",
+        list: [
+          { title: "Новый стиль (карточки с заливкой и акцентами)", value: "modern" },
+          { title: "Старый стиль (воздушный, без заливки карточек)", value: "classic" },
+        ],
+      },
+    }),
+    defineField({
+      name: "showEyebrowBadges",
+      title: "Показывать теги-бейджи над заголовками (например «SMART SCRIPTOLOG · B2B»)",
+      type: "boolean",
+      group: "design",
+      initialValue: true,
+    }),
+    defineField({
+      name: "wayLayout",
+      title: "Вид блока «Шлях клієнта»",
+      type: "string",
+      group: "design",
+      initialValue: "cards",
+      options: {
+        layout: "radio",
+        list: [
+          { title: "Новый вид (сетка карточек 3×3)", value: "cards" },
+          { title: "Старый вид (змейка со стрелками 1→2→3↓6←5←4↓7→8→9)", value: "snake" },
+        ],
+      },
+    }),
     defineField({
       name: "backgroundMode",
       title: "Интерактивный фон за мышью",
-      description: "Изменение применяется на сайте за 1–2 секунды после нажатия Publish.",
       type: "string",
-      group: "background",
+      group: "design",
       initialValue: "network",
       options: {
         layout: "radio",
         list: [
           { title: "Графовая паутина (узлы и линии)", value: "network" },
-          { title: "Интерактивная сетка с подсветкой", value: "grid" },
-          { title: "Выключено (чистый тёмный фон)", value: "off" },
+          { title: "Интерактивная сетка", value: "grid" },
+          { title: "Выключено", value: "off" },
         ],
       },
+    }),
+    defineField({
+      name: "backgroundGlow",
+      title: "Свечение под курсором мыши",
+      description: "Отдельный переключатель мягкого зелёного свечения вокруг курсора.",
+      type: "boolean",
+      group: "design",
+      initialValue: true,
     }),
 
     // 4 New Service Blocks
     defineField({
       name: "showServiceAiChatbots",
-      title: "Показывать блок: AI Чат-Бот & ШІ Агенти",
+      title: "Блок: AI Чат-Бот & ШІ Агенти",
       type: "boolean",
       group: "services",
       initialValue: true,
     }),
     defineField({
       name: "showServiceAiAnalytics",
-      title: "Показывать блок: AI Транскрибація + ШІ Мовна Аналітика",
+      title: "Блок: AI Транскрибація + ШІ Мовна Аналітика",
       type: "boolean",
       group: "services",
       initialValue: true,
     }),
     defineField({
       name: "showServiceLms",
-      title: "Показывать блок: Система Адаптації та База Знань | LMS",
+      title: "Блок: Система Адаптації та База Знань | LMS",
       type: "boolean",
       group: "services",
       initialValue: true,
     }),
     defineField({
       name: "showServiceTraining",
-      title: "Показывать блок: Навчання для Підвищення Ефективності",
+      title: "Блок: Навчання для Підвищення Ефективності",
       type: "boolean",
       group: "services",
       initialValue: true,
@@ -61,52 +105,61 @@ export const featureFlags = defineType({
     // Conversion / Competitor Improvement Blocks
     defineField({
       name: "showHeaderCta",
-      title: "Показывать кнопку CTA в шапке сайта",
+      title: "Кнопка «Безкоштовний аудит» в шапке сайта",
       type: "boolean",
       group: "experiments",
       initialValue: true,
     }),
     defineField({
       name: "showClientLogos",
-      title: "Показывать полосу логотипов/названий клиентов под Hero",
+      title: "Полоса брендов/клиентов под Hero",
       type: "boolean",
       group: "experiments",
       initialValue: true,
     }),
     defineField({
       name: "showCaseStudies",
-      title: "Показывать блок кейсов «До / После»",
+      title: "Блок кейсов «До / После»",
       type: "boolean",
       group: "experiments",
       initialValue: true,
     }),
     defineField({
       name: "showRoiCalculator",
-      title: "Показывать калькулятор потенциала продаж (ROI)",
+      title: "Калькулятор потенциала продаж (ROI)",
       type: "boolean",
       group: "experiments",
       initialValue: true,
     }),
     defineField({
       name: "showFaq",
-      title: "Показывать блок частых вопросов (FAQ)",
+      title: "Блок частых вопросов (FAQ)",
       type: "boolean",
       group: "experiments",
       initialValue: true,
     }),
     defineField({
-      name: "showFloatingTelegram",
-      title: "Показывать плавающую кнопку Telegram внизу справа",
-      type: "boolean",
+      name: "floatingContactMode",
+      title: "Плавающая кнопка связи (внизу справа)",
+      type: "string",
       group: "experiments",
-      initialValue: true,
+      initialValue: "multichat",
+      options: {
+        layout: "radio",
+        list: [
+          { title: "Мульти-меню (Telegram + WhatsApp + Viber)", value: "multichat" },
+          { title: "Только Telegram (одна кнопка)", value: "telegram" },
+          { title: "Выключено", value: "off" },
+        ],
+      },
     }),
     defineField({
       name: "enablePublicReviewForm",
-      title: "Разрешить клиентам отправлять отзывы через форму на сайте",
+      title: "Показывать кнопку «Оставить отзыв» прямо в блоке отзывов",
+      description: "Отдельная скрытая страница /reviews/leave для отправки клиентам работает всегда независимо от этого тумблера.",
       type: "boolean",
       group: "experiments",
-      initialValue: true,
+      initialValue: false,
     }),
 
     // Optional top announcement bar
@@ -124,7 +177,7 @@ export const featureFlags = defineType({
   ],
   preview: {
     prepare() {
-      return { title: "Управление фичами сайта (Real-Time)" };
+      return { title: "Управление сайтом и фичами (Real-Time)" };
     },
   },
 });

@@ -1,84 +1,89 @@
 import { defineType, defineField } from "sanity";
 
+const legalRichText = [
+  {
+    type: "block",
+    styles: [
+      { title: "Обычный абзац", value: "normal" },
+      { title: "Заголовок пункта (H2)", value: "h2" },
+      { title: "Подзаголовок (H3)", value: "h3" },
+    ],
+    lists: [
+      { title: "Маркированный список", value: "bullet" },
+      { title: "Нумерованный список", value: "number" },
+    ],
+  },
+];
+
 export const legalDocument = defineType({
   name: "legalDocument",
-  title: "Юридический документ (Политика / Оферта)",
+  title: "Юридический документ",
   type: "document",
+  groups: [
+    { name: "uk", title: "🇺🇦 Українська", default: true },
+    { name: "ru", title: "🇷🇺 Русский" },
+    { name: "en", title: "🇬🇧 English" },
+    { name: "meta", title: "⚙️ Служебное" },
+  ],
   fields: [
+    // UK
+    defineField({ name: "titleUk", title: "Заголовок (UK)", type: "string", group: "uk" }),
+    defineField({ name: "subtitleUk", title: "Краткое вступление (UK)", type: "text", rows: 2, group: "uk" }),
+    defineField({
+      name: "contentUk",
+      title: "Полный текст документа (UK) — пишите как в Google Docs",
+      type: "array",
+      of: legalRichText,
+      group: "uk",
+    }),
+
+    // RU
+    defineField({ name: "titleRu", title: "Заголовок (RU)", type: "string", group: "ru" }),
+    defineField({ name: "subtitleRu", title: "Краткое вступление (RU)", type: "text", rows: 2, group: "ru" }),
+    defineField({
+      name: "contentRu",
+      title: "Полный текст документа (RU) — пишите как в Google Docs",
+      type: "array",
+      of: legalRichText,
+      group: "ru",
+    }),
+
+    // EN
+    defineField({ name: "titleEn", title: "Title (EN)", type: "string", group: "en" }),
+    defineField({ name: "subtitleEn", title: "Intro Subtitle (EN)", type: "text", rows: 2, group: "en" }),
+    defineField({
+      name: "contentEn",
+      title: "Full Document Body (EN)",
+      type: "array",
+      of: legalRichText,
+      group: "en",
+    }),
+
+    // Meta
     defineField({
       name: "docType",
       title: "Тип документа",
       type: "string",
+      group: "meta",
+      readOnly: true,
       options: {
         list: [
-          { title: "Политика конфиденциальности (privacy)", value: "privacy" },
-          { title: "Договор публичной оферты (terms)", value: "terms" },
+          { title: "Политика конфиденциальности", value: "privacy" },
+          { title: "Договор публичной оферты", value: "terms" },
         ],
       },
-      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: "updatedAt",
-      title: "Дата обновления",
+      title: "Дата последнего обновления",
       type: "date",
-    }),
-    defineField({
-      name: "title",
-      title: "Заголовок (UK / RU / EN)",
-      type: "object",
-      fields: [
-        defineField({ name: "uk", title: "UK", type: "string" }),
-        defineField({ name: "ru", title: "RU", type: "string" }),
-        defineField({ name: "en", title: "EN", type: "string" }),
-      ],
-    }),
-    defineField({
-      name: "subtitle",
-      title: "Вступительный текст (UK / RU / EN)",
-      type: "object",
-      fields: [
-        defineField({ name: "uk", title: "UK", type: "text", rows: 3 }),
-        defineField({ name: "ru", title: "RU", type: "text", rows: 3 }),
-        defineField({ name: "en", title: "EN", type: "text", rows: 3 }),
-      ],
-    }),
-    defineField({
-      name: "sections",
-      title: "Разделы документа",
-      type: "array",
-      of: [
-        {
-          type: "object",
-          fields: [
-            defineField({
-              name: "heading",
-              title: "Заголовок раздела",
-              type: "object",
-              fields: [
-                defineField({ name: "uk", title: "UK", type: "string" }),
-                defineField({ name: "ru", title: "RU", type: "string" }),
-                defineField({ name: "en", title: "EN", type: "string" }),
-              ],
-            }),
-            defineField({
-              name: "paragraphs",
-              title: "Абзацы",
-              type: "object",
-              fields: [
-                defineField({ name: "uk", title: "UK", type: "array", of: [{ type: "text" }] }),
-                defineField({ name: "ru", title: "RU", type: "array", of: [{ type: "text" }] }),
-                defineField({ name: "en", title: "EN", type: "array", of: [{ type: "text" }] }),
-              ],
-            }),
-          ],
-        },
-      ],
+      group: "meta",
     }),
   ],
   preview: {
-    select: { title: "title.uk", docType: "docType" },
-    prepare({ title, docType }) {
-      return { title: title || docType || "Документ", subtitle: docType };
+    select: { titleUk: "titleUk", docType: "docType" },
+    prepare({ titleUk, docType }) {
+      return { title: titleUk || docType || "Документ", subtitle: docType };
     },
   },
 });

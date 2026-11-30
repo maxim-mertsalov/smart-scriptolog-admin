@@ -3,29 +3,29 @@ import { structureTool, type StructureBuilder } from "sanity/structure";
 import { visionTool } from "@sanity/vision";
 import { schemaTypes } from "./schemas";
 
-const SINGLETON_TYPES = new Set(["featureFlags", "siteSettings"]);
+const SINGLETON_TYPES = new Set(["featureFlags", "siteSettings", "legalDocument"]);
 
 const deskStructure = (S: StructureBuilder) =>
   S.list()
-    .title("Smart Scriptolog — Админ-панель")
+    .title("Smart Scriptolog")
     .items([
       S.listItem()
-        .title("🎛 Управление фичами (Real-Time)")
+        .title("🎛 Управление сайтом и фичами")
         .id("featureFlags")
         .child(
           S.document()
             .schemaType("featureFlags")
             .documentId("featureFlags")
-            .title("Управление разделами и фичами сайта")
+            .title("Управление внешним видом и блоками (Real-Time)")
         ),
       S.listItem()
-        .title("⚙️ Настройки, цены и статистика")
+        .title("⚙️ Цены, статистика и контакты")
         .id("siteSettings")
         .child(
           S.document()
             .schemaType("siteSettings")
             .documentId("siteSettings")
-            .title("Настройки сайта, цены и метрики")
+            .title("Настройки сайта, цены и статистика")
         ),
       S.divider(),
       S.listItem()
@@ -44,12 +44,26 @@ const deskStructure = (S: StructureBuilder) =>
       S.listItem()
         .title("⭐ Все отзывы клиентов")
         .schemaType("review")
-        .child(S.documentTypeList("review").title("Все отзывы (старый и новый формат)")),
+        .child(S.documentTypeList("review").title("Отзывы клиентов")),
       S.divider(),
       S.listItem()
-        .title("📄 Политика и Оферта")
-        .schemaType("legalDocument")
-        .child(S.documentTypeList("legalDocument").title("Юридические документы")),
+        .title("🔒 Политика конфиденциальности")
+        .id("legal-privacy")
+        .child(
+          S.document()
+            .schemaType("legalDocument")
+            .documentId("legal-privacy")
+            .title("Политика конфиденциальности")
+        ),
+      S.listItem()
+        .title("📜 Договор публичной оферты")
+        .id("legal-terms")
+        .child(
+          S.document()
+            .schemaType("legalDocument")
+            .documentId("legal-terms")
+            .title("Договор публичной оферты")
+        ),
     ]);
 
 export default defineConfig({
