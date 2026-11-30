@@ -51,6 +51,13 @@ export const featureFlags = defineType({
       initialValue: false,
     }),
     defineField({
+      name: "hideHeroImageOnMobile",
+      title: "Скрывать фото в первом блоке (Hero) на телефоне",
+      type: "boolean",
+      group: "design",
+      initialValue: false,
+    }),
+    defineField({
       name: "classicAccentLines",
       title: "Зелёные акцентные линии слева (в старом стиле)",
       description: "Включает/отключает зелёные вертикальные полосы слева у карточек статистики и услуг в классическом стиле.",
