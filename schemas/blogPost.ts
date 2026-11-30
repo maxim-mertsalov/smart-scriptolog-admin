@@ -1,63 +1,223 @@
 import { defineType, defineField } from "sanity";
 
-const portableTextField = (name: string, title: string) =>
-  defineField({
-    name,
-    title,
-    type: "array",
-    of: [
-      {
-        type: "block",
-        styles: [
-          { title: "Обычный текст", value: "normal" },
-          { title: "Заголовок H2", value: "h2" },
-          { title: "Подзаголовок H3", value: "h3" },
-          { title: "Цитата", value: "blockquote" },
-        ],
-      },
-      {
-        type: "image",
-        options: { hotspot: true },
-        fields: [
-          defineField({
-            name: "alt",
-            title: "Описание картинки (SEO Alt)",
-            type: "string",
-          }),
-        ],
-      },
+const richTextOf = [
+  {
+    type: "block",
+    styles: [
+      { title: "Обычный текст", value: "normal" },
+      { title: "Заголовок раздела (H2)", value: "h2" },
+      { title: "Подзаголовок (H3)", value: "h3" },
+      { title: "Цитата", value: "blockquote" },
     ],
-  });
+    lists: [
+      { title: "Маркированный список", value: "bullet" },
+      { title: "Нумерованный список", value: "number" },
+    ],
+  },
+  {
+    type: "image",
+    options: { hotspot: true },
+    fields: [
+      defineField({
+        name: "alt",
+        title: "Описание картинки (SEO Alt)",
+        type: "string",
+      }),
+    ],
+  },
+];
 
 export const blogPost = defineType({
   name: "blogPost",
   title: "Статья блога",
   type: "document",
   groups: [
-    { name: "meta", title: "Основное и публикация", default: true },
-    { name: "uk", title: "Українська (UK)" },
-    { name: "ru", title: "Русский (RU)" },
-    { name: "en", title: "English (EN)" },
+    { name: "uk", title: "🇺🇦 Українська", default: true },
+    { name: "ru", title: "🇷🇺 Русский" },
+    { name: "en", title: "🇬🇧 English" },
+    { name: "meta", title: "⚙️ Настройки и обложка" },
+  ],
+  fieldsets: [
+    { name: "seoUk", title: "SEO (опционально)", options: { collapsible: true, collapsed: true } },
+    { name: "seoRu", title: "SEO (опционально)", options: { collapsible: true, collapsed: true } },
+    { name: "seoEn", title: "SEO (optional)", options: { collapsible: true, collapsed: true } },
   ],
   fields: [
+    // --- UK TAB ---
+    defineField({
+      name: "publishedUk",
+      title: "Опубликовать украинскую версию на сайте",
+      type: "boolean",
+      group: "uk",
+      initialValue: true,
+    }),
+    defineField({
+      name: "titleUk",
+      title: "Заголовок статьи (UK)",
+      type: "string",
+      group: "uk",
+    }),
+    defineField({
+      name: "categoryUk",
+      title: "Категория (UK)",
+      type: "string",
+      group: "uk",
+      initialValue: "ШІ та автоматизація",
+    }),
+    defineField({
+      name: "excerptUk",
+      title: "Краткий анонс для карточки (UK)",
+      type: "text",
+      rows: 2,
+      group: "uk",
+    }),
+    defineField({
+      name: "bodyUk",
+      title: "Текст статьи (UK)",
+      type: "array",
+      of: richTextOf,
+      group: "uk",
+    }),
+    defineField({
+      name: "metaTitleUk",
+      title: "SEO Title (UK)",
+      type: "string",
+      group: "uk",
+      fieldset: "seoUk",
+    }),
+    defineField({
+      name: "metaDescriptionUk",
+      title: "SEO Description (UK, до 158 символов)",
+      type: "text",
+      rows: 2,
+      group: "uk",
+      fieldset: "seoUk",
+    }),
+
+    // --- RU TAB ---
+    defineField({
+      name: "publishedRu",
+      title: "Опубликовать русскую версию на сайте",
+      type: "boolean",
+      group: "ru",
+      initialValue: false,
+    }),
+    defineField({
+      name: "titleRu",
+      title: "Заголовок статьи (RU)",
+      type: "string",
+      group: "ru",
+    }),
+    defineField({
+      name: "categoryRu",
+      title: "Категория (RU)",
+      type: "string",
+      group: "ru",
+      initialValue: "ИИ и автоматизация",
+    }),
+    defineField({
+      name: "excerptRu",
+      title: "Краткий анонс для карточки (RU)",
+      type: "text",
+      rows: 2,
+      group: "ru",
+    }),
+    defineField({
+      name: "bodyRu",
+      title: "Текст статьи (RU)",
+      type: "array",
+      of: richTextOf,
+      group: "ru",
+    }),
+    defineField({
+      name: "metaTitleRu",
+      title: "SEO Title (RU)",
+      type: "string",
+      group: "ru",
+      fieldset: "seoRu",
+    }),
+    defineField({
+      name: "metaDescriptionRu",
+      title: "SEO Description (RU, до 158 символов)",
+      type: "text",
+      rows: 2,
+      group: "ru",
+      fieldset: "seoRu",
+    }),
+
+    // --- EN TAB ---
+    defineField({
+      name: "publishedEn",
+      title: "Publish English version",
+      type: "boolean",
+      group: "en",
+      initialValue: false,
+    }),
+    defineField({
+      name: "titleEn",
+      title: "Article Title (EN)",
+      type: "string",
+      group: "en",
+    }),
+    defineField({
+      name: "categoryEn",
+      title: "Category (EN)",
+      type: "string",
+      group: "en",
+      initialValue: "AI & Automation",
+    }),
+    defineField({
+      name: "excerptEn",
+      title: "Card Excerpt (EN)",
+      type: "text",
+      rows: 2,
+      group: "en",
+    }),
+    defineField({
+      name: "bodyEn",
+      title: "Article Body (EN)",
+      type: "array",
+      of: richTextOf,
+      group: "en",
+    }),
+    defineField({
+      name: "metaTitleEn",
+      title: "SEO Title (EN)",
+      type: "string",
+      group: "en",
+      fieldset: "seoEn",
+    }),
+    defineField({
+      name: "metaDescriptionEn",
+      title: "SEO Description (EN, max 158 chars)",
+      type: "text",
+      rows: 2,
+      group: "en",
+      fieldset: "seoEn",
+    }),
+
+    // --- META & COVER TAB ---
     defineField({
       name: "slug",
       title: "ЧПУ-ссылка (slug)",
-      description: "Например: ai-movna-analityka-dlia-prodazhiv (без пробелов и кириллицы)",
+      description: "Например: ai-movna-analityka-dlia-prodazhiv (нажмите Generate для автогенерации)",
       type: "slug",
       group: "meta",
       options: {
-        source: "title.en",
+        source: "titleEn",
         maxLength: 96,
       },
       validation: (Rule) => Rule.required(),
     }),
     defineField({
-      name: "legacyId",
-      title: "Старый MongoDB _id (для автоматического 301-редиректа)",
-      description: "Если переносите старую статью со старого сайта — вставьте её _id, чтобы не потерять позиции в Google.",
-      type: "string",
+      name: "coverImage",
+      title: "Обложка статьи",
+      type: "image",
       group: "meta",
+      options: { hotspot: true },
+      fields: [
+        defineField({ name: "alt", title: "SEO Alt текст", type: "string" }),
+      ],
     }),
     defineField({
       name: "publishedAt",
@@ -67,107 +227,17 @@ export const blogPost = defineType({
       initialValue: () => new Date().toISOString(),
     }),
     defineField({
-      name: "coverImage",
-      title: "Обложка статьи (автоматически оптимизируется через CDN)",
-      type: "image",
+      name: "legacyId",
+      title: "Старый MongoDB _id (для 301-редиректа со старого сайта)",
+      type: "string",
       group: "meta",
-      options: { hotspot: true },
-      fields: [
-        defineField({ name: "alt", title: "SEO Alt текст", type: "string" }),
-      ],
-    }),
-    defineField({
-      name: "category",
-      title: "Категория статьи",
-      type: "object",
-      group: "meta",
-      fields: [
-        defineField({ name: "uk", title: "UK", type: "string", initialValue: "ШІ та автоматизація" }),
-        defineField({ name: "ru", title: "RU", type: "string", initialValue: "ИИ и автоматизация" }),
-        defineField({ name: "en", title: "EN", type: "string", initialValue: "AI & Automation" }),
-      ],
-    }),
-
-    // Independent per-language publish flags (fixes Google soft-404 / thin-page de-indexing!)
-    defineField({
-      name: "publishedUk",
-      title: "Опубликовать на Українській (UK)",
-      type: "boolean",
-      group: "meta",
-      initialValue: true,
-    }),
-    defineField({
-      name: "publishedRu",
-      title: "Опубликовать на Русском (RU)",
-      type: "boolean",
-      group: "meta",
-      initialValue: false,
-    }),
-    defineField({
-      name: "publishedEn",
-      title: "Publish in English (EN)",
-      type: "boolean",
-      group: "meta",
-      initialValue: false,
-    }),
-
-    // Localized fields
-    defineField({
-      name: "title",
-      title: "Заголовки статьи",
-      type: "object",
-      fields: [
-        defineField({ name: "uk", title: "Заголовок (UK)", type: "string", group: "uk" }),
-        defineField({ name: "ru", title: "Заголовок (RU)", type: "string", group: "ru" }),
-        defineField({ name: "en", title: "Title (EN)", type: "string", group: "en" }),
-      ],
-    }),
-    defineField({
-      name: "excerpt",
-      title: "Краткое описание (анонс)",
-      type: "object",
-      fields: [
-        defineField({ name: "uk", title: "Анонс (UK)", type: "text", rows: 3 }),
-        defineField({ name: "ru", title: "Анонс (RU)", type: "text", rows: 3 }),
-        defineField({ name: "en", title: "Excerpt (EN)", type: "text", rows: 3 }),
-      ],
-    }),
-    defineField({
-      name: "metaTitle",
-      title: "SEO Meta Title (опционально)",
-      type: "object",
-      fields: [
-        defineField({ name: "uk", title: "Meta Title (UK)", type: "string" }),
-        defineField({ name: "ru", title: "Meta Title (RU)", type: "string" }),
-        defineField({ name: "en", title: "Meta Title (EN)", type: "string" }),
-      ],
-    }),
-    defineField({
-      name: "metaDescription",
-      title: "SEO Meta Description (до 158 символов)",
-      type: "object",
-      fields: [
-        defineField({ name: "uk", title: "Meta Description (UK)", type: "text", rows: 2 }),
-        defineField({ name: "ru", title: "Meta Description (RU)", type: "text", rows: 2 }),
-        defineField({ name: "en", title: "Meta Description (EN)", type: "text", rows: 2 }),
-      ],
-    }),
-    defineField({
-      name: "body",
-      title: "Контент статьи (UK / RU / EN)",
-      type: "object",
-      fields: [
-        portableTextField("uk", "Текст статьи (UK)"),
-        portableTextField("ru", "Текст статьи (RU)"),
-        portableTextField("en", "Article Body (EN)"),
-      ],
     }),
   ],
   preview: {
     select: {
-      titleUk: "title.uk",
-      titleRu: "title.ru",
-      titleEn: "title.en",
+      titleUk: "titleUk",
+      titleRu: "titleRu",
+      titleEn: "titleEn",
       uk: "publishedUk",
       ru: "publishedRu",
       en: "publishedEn",
@@ -176,7 +246,7 @@ export const blogPost = defineType({
     prepare({ titleUk, titleRu, titleEn, uk, ru, en, media }) {
       const langs = [uk && "UK", ru && "RU", en && "EN"].filter(Boolean).join(", ") || "Черновик";
       return {
-        title: titleUk || titleRu || titleEn || "Без названия",
+        title: titleUk || titleRu || titleEn || "Новая статья",
         subtitle: `Опубликовано: ${langs}`,
         media,
       };

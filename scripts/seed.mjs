@@ -72,10 +72,14 @@ const makeBlock = (text, style = "normal", key = "b1") => ({
 const mutations = [
   // 1. Real-Time Feature Flags Singleton
   {
-    createIfNotExists: {
+    createOrReplace: {
       _id: "featureFlags",
       _type: "featureFlags",
+      visualTheme: "modern",
+      showEyebrowBadges: true,
+      wayLayout: "cards",
       backgroundMode: "network",
+      backgroundGlow: true,
       showServiceAiChatbots: true,
       showServiceAiAnalytics: true,
       showServiceLms: true,
@@ -85,8 +89,8 @@ const mutations = [
       showCaseStudies: true,
       showRoiCalculator: true,
       showFaq: true,
-      showFloatingTelegram: true,
-      enablePublicReviewForm: true,
+      floatingContactMode: "multichat",
+      enablePublicReviewForm: false,
     },
   },
 
@@ -350,95 +354,131 @@ const mutations = [
     },
   },
 
-  // 3. Starter Legal Documents
+  // 3. Starter Legal Documents (clean Rich-Text Portable Text per language tab!)
   {
-    createIfNotExists: {
+    createOrReplace: {
       _id: "legal-privacy",
       _type: "legalDocument",
       docType: "privacy",
       updatedAt: "2026-11-30",
-      title: {
-        uk: "Політика конфіденційності",
-        ru: "Политика конфиденциальности",
-        en: "Privacy Policy",
-      },
-      subtitle: {
-        uk: "Ми цінуємо конфіденційність вашої інформації та використовуємо дані виключно для зв'язку щодо консультацій і послуг Smart Scriptolog.",
-        ru: "Мы ценим конфиденциальность вашей информации и используем данные исключительно для связи по консультациям и услугам Smart Scriptolog.",
-        en: "We value your privacy and use submitted contact details exclusively to respond to inquiries and deliver Smart Scriptolog services.",
-      },
-      sections: [
-        {
-          _key: "p1",
-          heading: {
-            uk: "1. Збір та використання даних",
-            ru: "1. Сбор и использование данных",
-            en: "1. Data Collection & Usage",
-          },
-          paragraphs: {
-            uk: [
-              "Ми збираємо лише ті контактні дані, які ви добровільно вказуєте у формах сайту (ім'я, телефон, компанія, коментар).",
-            ],
-            ru: [
-              "Мы собираем только те контактные данные, которые вы добровольно указываете в формах сайта (имя, телефон, компания, комментарий).",
-            ],
-            en: [
-              "We collect only the contact details you voluntarily submit through website forms (name, phone, company, message).",
-            ],
-          },
-        },
-        {
-          _key: "p2",
-          heading: {
-            uk: "2. Контакти з питань конфіденційності",
-            ru: "2. Контакты по вопросам конфиденциальности",
-            en: "2. Privacy Contact",
-          },
-          paragraphs: {
-            uk: ["З усіх питань щодо оновлення або видалення даних пишіть на smartscriptolog@gmail.com."],
-            ru: ["По всем вопросам обновления или удаления данных пишите на smartscriptolog@gmail.com."],
-            en: ["To request updates or deletion of your data at any time, email smartscriptolog@gmail.com."],
-          },
-        },
+      titleUk: "Політика конфіденційності",
+      subtitleUk:
+        "Ми цінуємо конфіденційність вашої інформації та використовуємо дані виключно для зв'язку щодо консультацій і послуг Smart Scriptolog.",
+      contentUk: [
+        makeBlock("1. Які дані ми збираємо", "h2", "pu1"),
+        makeBlock(
+          "Коли ви заповнюєте форму консультації, замовлення послуги або відгуку, ми отримуємо лише ті дані, які ви добровільно надаєте: ім'я, телефон, компанію та коментар.",
+          "normal",
+          "pu2"
+        ),
+        makeBlock("2. Мета обробки даних", "h2", "pu3"),
+        makeBlock(
+          "Дані використовуються виключно для зв'язку з вами щодо заявки, підготовки пропозиції та публікації схвалених вами відгуків.",
+          "normal",
+          "pu4"
+        ),
+        makeBlock("3. Контакти з питань конфіденційності", "h2", "pu5"),
+        makeBlock(
+          "З усіх питань щодо оновлення або видалення персональних даних пишіть на smartscriptolog@gmail.com.",
+          "normal",
+          "pu6"
+        ),
+      ],
+      titleRu: "Политика конфиденциальности",
+      subtitleRu:
+        "Мы ценим конфиденциальность вашей информации и используем данные исключительно для связи по консультациям и услугам Smart Scriptolog.",
+      contentRu: [
+        makeBlock("1. Какие данные мы собираем", "h2", "pr1"),
+        makeBlock(
+          "Когда вы заполняете форму консультации, заказа услуги или отзыва, мы получаем только те данные, которые вы добровольно указываете: имя, телефон, компанию и комментарий.",
+          "normal",
+          "pr2"
+        ),
+        makeBlock("2. Цель обработки данных", "h2", "pr3"),
+        makeBlock(
+          "Данные используются исключительно для связи с вами по заявке, подготовки предложения и публикации одобренных отзывов.",
+          "normal",
+          "pr4"
+        ),
+        makeBlock("3. Контакты по вопросам конфиденциальности", "h2", "pr5"),
+        makeBlock(
+          "По всем вопросам обновления или удаления персональных данных пишите на smartscriptolog@gmail.com.",
+          "normal",
+          "pr6"
+        ),
+      ],
+      titleEn: "Privacy Policy",
+      subtitleEn:
+        "We value your privacy and use submitted details exclusively to respond to inquiries and deliver Smart Scriptolog services.",
+      contentEn: [
+        makeBlock("1. Data We Collect", "h2", "pe1"),
+        makeBlock(
+          "When you submit a consultation, service request, or review form, we collect only the details you voluntarily provide.",
+          "normal",
+          "pe2"
+        ),
+        makeBlock("2. Contact", "h2", "pe3"),
+        makeBlock(
+          "To request data updates or deletion at any time, email smartscriptolog@gmail.com.",
+          "normal",
+          "pe4"
+        ),
       ],
     },
   },
   {
-    createIfNotExists: {
+    createOrReplace: {
       _id: "legal-terms",
       _type: "legalDocument",
       docType: "terms",
       updatedAt: "2026-11-30",
-      title: {
-        uk: "Договір публічної оферти",
-        ru: "Договор публичной оферты",
-        en: "Terms of Service (Public Offer)",
-      },
-      subtitle: {
-        uk: "Публічна оферта на надання інформаційно-консультаційних послуг Smart Scriptolog.",
-        ru: "Публичная оферта на оказание информационно-консультационных услуг Smart Scriptolog.",
-        en: "Public offer agreement for consulting and sales systematization services by Smart Scriptolog.",
-      },
-      sections: [
-        {
-          _key: "t1",
-          heading: {
-            uk: "1. Предмет оферти",
-            ru: "1. Предмет оферты",
-            en: "1. Scope of Services",
-          },
-          paragraphs: {
-            uk: [
-              "Обсяг робіт, строки реалізації та вартість послуг узгоджуються індивідуально після аудиту та заповнення брифа.",
-            ],
-            ru: [
-              "Объём работ, сроки реализации и стоимость услуг согласовываются индивидуально после аудита и заполнения брифа.",
-            ],
-            en: [
-              "Exact deliverables, timelines, and pricing are agreed individually after the initial diagnostic audit and brief.",
-            ],
-          },
-        },
+      titleUk: "Договір публічної оферти",
+      subtitleUk: "Публічна оферта на надання інформаційно-консультаційних послуг Smart Scriptolog.",
+      contentUk: [
+        makeBlock("1. Загальні положення", "h2", "tu1"),
+        makeBlock(
+          "Цей документ є офіційною публічною пропозицією (Офертою) на укладення договору про надання інформаційно-консультаційних послуг із розробки скриптів продажів, ШІ-рішень та навчання персоналу.",
+          "normal",
+          "tu2"
+        ),
+        makeBlock("2. Порядок надання послуг", "h2", "tu3"),
+        makeBlock(
+          "Обсяг робіт, строки реалізації та фінальна вартість узгоджуються індивідуально після аудиту та заповнення брифа.",
+          "normal",
+          "tu4"
+        ),
+        makeBlock("3. Контакти Виконавця", "h2", "tu5"),
+        makeBlock("Smart Scriptolog · smartscriptolog@gmail.com · +38 (096) 280 96 56", "normal", "tu6"),
+      ],
+      titleRu: "Договор публичной оферты",
+      subtitleRu: "Публичная оферта на оказание информационно-консультационных услуг Smart Scriptolog.",
+      contentRu: [
+        makeBlock("1. Общие положения", "h2", "tr1"),
+        makeBlock(
+          "Настоящий документ является официальным публичным предложением (Офертой) на оказание информационно-консультационных услуг по разработке скриптов продаж, ИИ-решений и обучению персонала.",
+          "normal",
+          "tr2"
+        ),
+        makeBlock("2. Порядок оказания услуг", "h2", "tr3"),
+        makeBlock(
+          "Объём работ, сроки реализации и стоимость согласовываются индивидуально после аудита и заполнения брифа.",
+          "normal",
+          "tr4"
+        ),
+        makeBlock("3. Контакты Исполнителя", "h2", "tr5"),
+        makeBlock("Smart Scriptolog · smartscriptolog@gmail.com · +38 (096) 280 96 56", "normal", "tr6"),
+      ],
+      titleEn: "Terms of Service (Public Offer)",
+      subtitleEn: "Public offer agreement for consulting and sales systematization services by Smart Scriptolog.",
+      contentEn: [
+        makeBlock("1. Scope of Services", "h2", "te1"),
+        makeBlock(
+          "Exact deliverables, timelines, and pricing are agreed individually after the initial diagnostic audit and brief.",
+          "normal",
+          "te2"
+        ),
+        makeBlock("2. Contact", "h2", "te3"),
+        makeBlock("Smart Scriptolog · smartscriptolog@gmail.com · +38 (096) 280 96 56", "normal", "te4"),
       ],
     },
   },
@@ -472,9 +512,9 @@ const mutations = [
     },
   },
 
-  // 5. Starter Multilingual SEO Blog Article
+  // 5. Starter Multilingual SEO Blog Article (clean flat-tab fields!)
   {
-    createIfNotExists: {
+    createOrReplace: {
       _id: "post-starter-ai-analytics",
       _type: "blogPost",
       slug: { _type: "slug", current: "ai-movna-analityka-dlia-viddilu-prodazhiv" },
@@ -482,38 +522,33 @@ const mutations = [
       publishedUk: true,
       publishedRu: true,
       publishedEn: true,
-      category: {
-        uk: "ШІ та автоматизація",
-        ru: "ИИ и автоматизация",
-        en: "AI & Automation",
-      },
-      title: {
-        uk: "Чому скрипт продажів без ШІ мовної аналітики працює лише на половину",
-        ru: "Почему скрипт продаж без ИИ речевой аналитики работает только наполовину",
-        en: "Why a Sales Script Without AI Speech Analytics Only Delivers Half the Results",
-      },
-      excerpt: {
-        uk: "Як штучний інтелект аналізує 100% дзвінків менеджерів за чек-листом, знаходить точки зливу лідів і піднімає конверсію на 20–30%.",
-        ru: "Как искусственный интеллект анализирует 100% звонков менеджеров по чек-листу, находит точки слива лидов и поднимает конверсию на 20–30%.",
-        en: "How AI audits 100% of sales calls against your custom checklist, surfaces lead leaks, and lifts conversion by 20–30%.",
-      },
-      body: {
-        uk: [
-          makeBlock("Навіть ідеальний скрипт втрачає ефективність за 2–3 тижні, якщо керівник прослуховує менше 5% дзвінків команди.", "normal", "u1"),
-          makeBlock("Головна проблема класичного контролю дзвінків", "h2", "u2"),
-          makeBlock("95% розмов залишаються сліпою зоною. AI-транскрибація аналізує кожен діалог за кастомним чек-листом і показує точні точки росту конверсії.", "normal", "u3"),
-        ],
-        ru: [
-          makeBlock("Даже идеальный скрипт теряет эффективность за 2–3 недели, если руководитель прослушивает меньше 5% звонков команды.", "normal", "r1"),
-          makeBlock("Главная проблема классического контроля звонков", "h2", "r2"),
-          makeBlock("95% разговоров остаются слепой зоной. ИИ-транскрибация анализирует каждый диалог по кастомному чек-листу и показывает точные точки роста конверсии.", "normal", "r3"),
-        ],
-        en: [
-          makeBlock("Even the strongest sales script loses impact within weeks when managers review less than 5% of calls.", "normal", "e1"),
-          makeBlock("The Blind Spot of Manual Call QA", "h2", "e2"),
-          makeBlock("95% of calls go unreviewed. AI transcription scores every conversation against your custom checklist and pinpoints exact conversion leaks.", "normal", "e3"),
-        ],
-      },
+      categoryUk: "ШІ та автоматизація",
+      categoryRu: "ИИ и автоматизация",
+      categoryEn: "AI & Automation",
+      titleUk: "Чому скрипт продажів без ШІ мовної аналітики працює лише на половину",
+      titleRu: "Почему скрипт продаж без ИИ речевой аналитики работает только наполовину",
+      titleEn: "Why a Sales Script Without AI Speech Analytics Only Delivers Half the Results",
+      excerptUk:
+        "Як штучний інтелект аналізує 100% дзвінків менеджерів за чек-листом, знаходить точки зливу лідів і піднімає конверсію на 20–30%.",
+      excerptRu:
+        "Как искусственный интеллект анализирует 100% звонков менеджеров по чек-листу, находит точки слива лидов и поднимает конверсию на 20–30%.",
+      excerptEn:
+        "How AI audits 100% of sales calls against your custom checklist, surfaces lead leaks, and lifts conversion by 20–30%.",
+      bodyUk: [
+        makeBlock("Навіть ідеальний скрипт втрачає ефективність за 2–3 тижні, якщо керівник прослуховує менше 5% дзвінків команди.", "normal", "u1"),
+        makeBlock("Головна проблема класичного контролю дзвінків", "h2", "u2"),
+        makeBlock("95% розмов залишаються сліпою зоною. AI-транскрибація аналізує кожен діалог за кастомним чек-листом і показує точні точки росту конверсії.", "normal", "u3"),
+      ],
+      bodyRu: [
+        makeBlock("Даже идеальный скрипт теряет эффективность за 2–3 недели, если руководитель прослушивает меньше 5% звонков команды.", "normal", "r1"),
+        makeBlock("Главная проблема классического контроля звонков", "h2", "r2"),
+        makeBlock("95% разговоров остаются слепой зоной. ИИ-транскрибация анализирует каждый диалог по кастомному чек-листу и показывает точные точки роста конверсии.", "normal", "r3"),
+      ],
+      bodyEn: [
+        makeBlock("Even the strongest sales script loses impact within weeks when managers review less than 5% of calls.", "normal", "e1"),
+        makeBlock("The Blind Spot of Manual Call QA", "h2", "e2"),
+        makeBlock("95% of calls go unreviewed. AI transcription scores every conversation against your custom checklist and pinpoints exact conversion leaks.", "normal", "e3"),
+      ],
     },
   },
 ];
@@ -562,9 +597,9 @@ async function run() {
   ]);
 
   if (blogCover) {
-    const blogMut = mutations.find((m) => m.createIfNotExists?._id === "post-starter-ai-analytics");
+    const blogMut = mutations.find((m) => m.createOrReplace?._id === "post-starter-ai-analytics");
     if (blogMut) {
-      blogMut.createIfNotExists.coverImage = {
+      blogMut.createOrReplace.coverImage = {
         ...blogCover,
         alt: "ШІ мовна аналітика відділу продажів",
       };
